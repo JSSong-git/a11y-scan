@@ -1,0 +1,57 @@
+{
+  "name": "a11y-scan",
+  "version": "0.1.0",
+  "description": "WCAG accessibility scanner CLI using axe-core and Playwright",
+  "type": "module",
+  "license": "MIT",
+  "author": "JSSong-git",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JSSong-git/a11y-scan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JSSong-git/a11y-scan/issues"
+  },
+  "homepage": "https://github.com/JSSong-git/a11y-scan#readme",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "axe",
+    "axe-core",
+    "playwright",
+    "cli",
+    "sarif"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "a11y-scan": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "dev": "tsx src/cli.ts",
+    "scan": "tsx src/cli.ts",
+    "test": "npm run build && node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "commander": "^12.1.0",
+    "playwright": "^1.51.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

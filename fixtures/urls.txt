@@ -1,0 +1,4 @@
+# One URL per line. Lines starting with # are ignored.
+file:///C:/Users/ok727/a11y-scan/fixtures/clean.html
+file:///C:/Users/ok727/a11y-scan/fixtures/violations.html
+file:///C:/Users/ok727/a11y-scan/fixtures/incomplete.html

@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "tool": "a11y-scan",
+    "version": "0.1.0",
+    "scannedAt": "2026-06-19T03:09:01.015Z",
+    "wcagTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "failOn": [
+      "serious",
+      "critical"
+    ],
+    "durationMs": 1079,
+    "axeVersion": "4.11.4"
+  },
+  "summary": {
+    "pagesScanned": 1,
+    "pagesFailed": 0,
+    "violations": {
+      "critical": 2,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0
+    },
+    "blockingViolations": {
+      "critical": 2,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0
+    },
+    "incomplete": 0,
+    "blocking": 3,
+    "status": "fail"
+  },
+  "pages": [
+    {
+      "url": "file:///C:/Users/ok727/a11y-scan/fixtures/violations.html",
+      "status": "ok",
+      "durationMs": 791,
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "description": "Ensure buttons have discernible text",
+          "help": "Buttons must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/button-name?application=playwright",
+          "wcagTags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "isBlocking": true,
+          "nodes": [
+            {
+              "target": [
+                "button"
+              ],
+              "html": "<button></button>",
+              "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "wcagTags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "isBlocking": true,
+          "nodes": [
+            {
+              "target": [
+                "p"
+              ],
+              "html": "<p style=\"color: #ccc; background: #fff\">Low contrast text</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.6 (foreground color: #cccccc, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/image-alt?application=playwright",
+          "wcagTags": [
+            "wcag2a",
+            "wcag111"
+          ],
+          "isBlocking": true,
+          "nodes": [
+            {
+              "target": [
+                "img"
+              ],
+              "html": "<img src=\"promo.png\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            }
+          ]
+        }
+      ],
+      "incomplete": []
+    }
+  ]
+}

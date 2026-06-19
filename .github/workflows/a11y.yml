@@ -1,0 +1,55 @@
+name: Accessibility
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Build
+        run: npm run build
+
+      - name: Serve fixtures
+        run: npx --yes serve@14 fixtures -l 4173 &
+
+      - name: Wait for fixture server
+        run: npx --yes wait-on@8 http://localhost:4173/violations.html
+
+      - name: Regression scan (baseline)
+        run: |
+          node dist/cli.js http://localhost:4173/violations.html \
+            --baseline baselines/violations.json \
+            --output-dir reports/violations \
+            --format text --quiet
+
+      - name: Clean page scan
+        run: |
+          node dist/cli.js http://localhost:4173/clean.html \
+            --output-dir reports/clean \
+            --format text --quiet
+
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: reports/violations/report.sarif
+          category: a11y-violations
