@@ -63,6 +63,32 @@ function impactToSecuritySeverity(impact: ImpactLevel | null): string {
   return "5.0";
 }
 
+function toArtifactUri(pageUrl: string): string {
+  try {
+    const parsed = new URL(pageUrl);
+    const fileName = parsed.pathname.split("/").filter(Boolean).at(-1);
+
+    if (parsed.hostname === "localhost" && fileName) {
+      return `fixtures/${fileName}`;
+    }
+
+    if (parsed.protocol === "file:") {
+      const parts = decodeURIComponent(parsed.pathname)
+        .split(/[/\\]/)
+        .filter(Boolean);
+      const fixturesIndex = parts.indexOf("fixtures");
+      if (fixturesIndex >= 0) {
+        return parts.slice(fixturesIndex).join("/");
+      }
+    }
+
+    const relative = parsed.pathname.replace(/^\//, "");
+    return relative || pageUrl;
+  } catch {
+    return pageUrl;
+  }
+}
+
 function buildRule(violation: NormalizedViolation): SarifRule {
   return {
     id: violation.id,
@@ -82,6 +108,7 @@ function buildResults(
   violation: NormalizedViolation,
   kind: "violation" | "incomplete",
 ): SarifResult[] {
+  const artifactUri = toArtifactUri(pageUrl);
   const level =
     kind === "incomplete" ? "warning" : impactToLevel(violation.impact);
   const prefix = kind === "incomplete" ? "[incomplete] " : "";
@@ -95,7 +122,7 @@ function buildResults(
         locations: [
           {
             physicalLocation: {
-              artifactLocation: { uri: pageUrl },
+              artifactLocation: { uri: artifactUri },
             },
           },
         ],
@@ -116,7 +143,7 @@ function buildResults(
       locations: [
         {
           physicalLocation: {
-            artifactLocation: { uri: pageUrl },
+            artifactLocation: { uri: artifactUri },
           },
           logicalLocations: [
             {
@@ -145,7 +172,7 @@ export function renderSarifReport(report: ScanReport): string {
         locations: [
           {
             physicalLocation: {
-              artifactLocation: { uri: page.url },
+              artifactLocation: { uri: toArtifactUri(page.url) },
             },
           },
         ],
