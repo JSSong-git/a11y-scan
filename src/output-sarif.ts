@@ -23,7 +23,6 @@ interface SarifResult {
   ruleId: string;
   level: SarifLevel;
   message: { text: string };
-  helpUri?: string;
   locations: Array<{
     physicalLocation: {
       artifactLocation: { uri: string };
@@ -93,7 +92,6 @@ function buildResults(
         ruleId: violation.id,
         level,
         message: { text: `${prefix}${violation.help}` },
-        helpUri: violation.helpUrl,
         locations: [
           {
             physicalLocation: {
@@ -115,7 +113,6 @@ function buildResults(
       message: {
         text: `${prefix}${violation.help} (selector: ${selector})${summary}`,
       },
-      helpUri: violation.helpUrl,
       locations: [
         {
           physicalLocation: {
